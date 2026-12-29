@@ -1,5 +1,5 @@
 <div>
-    <div class="overlay d-none" wire:loading.class.remove="d-none" wire:target="previousPage, nextPage, gotoPage, projectCode, workAreaSelected, statusSelected, loadedSelected, visibleColumns">
+    <div class="overlay d-none" wire:loading.class.remove="d-none" wire:target="previousPage, nextPage, gotoPage, projectCode, workAreaSelected, statusSelected, loadedSelected, visibleColumns,showAll">
         <div class="spinner-grow" role="status">
             <span class="visually-hidden">Loading...</span>
           </div>
@@ -153,6 +153,9 @@
                                 </tr>
                             </thead>
                             <tbody>
+                                @php
+                                    $lines = collect($lines)->sortBy('description')->values()->all();
+                                @endphp
                                 @forelse ($lines as $i => $line)
                                     @php
                                         $info = $this->lineInfo($line);
