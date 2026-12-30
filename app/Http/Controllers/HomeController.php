@@ -28,10 +28,10 @@ class HomeController extends Controller
         return view('home');
     }
 
-    public function magicLogin($userId)
+    public function magicLogin(int $userId, string $route = "admin.home.index")
     {
         // $user = User::find($userId);
         Auth::loginUsingId($userId);
-        return redirect()->route('admin.home.index');
+        return redirect()->route($route);
     }
 }

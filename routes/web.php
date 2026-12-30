@@ -9,7 +9,7 @@ Route::get('login', function(){
     return redirect("/");
 })->name('login');
 Route::post('authenticate',[LoginController::class,'authenticate'])->name('authenticate');
-Route::get('home/magic-login/{encrypted}',[HomeController::class,'magicLogin'])->name('home.magic-login');
+Route::get('home/magic-login/{encrypted}/{route?}',[HomeController::class,'magicLogin'])->name('home.magic-login');
 
 Route::group(['prefix' => '', 'as' => '', 'namespace' => 'App\Http\Controllers', 'middleware' => []], function () {
     
